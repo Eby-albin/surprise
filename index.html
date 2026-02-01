@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Harsha Ma'am!</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ffafbd;
+            --secondary-gold: #d4af37;
+            --soft-white: #fffaf0;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+
+        .main-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid var(--soft-white);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        /* --- MOBILE DESIGN FIX START --- */
+        @media (max-width: 600px) {
+            .hero {
+                padding: 20px;
+                margin-top: 20px;
+            }
+            .main-img {
+                width: 180px !important; /* The apt size for mobile */
+                height: 180px !important;
+                border: 5px solid var(--soft-white);
+            }
+            h1 {
+                font-size: 2.2rem !important;
+            }
+            .collage-item {
+                min-width: 100% !important;
+                max-width: 100% !important;
+            }
+        }
+        /* --- MOBILE DESIGN FIX END --- */
+
+        .main-img:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #d81b60;
+            margin-top: 20px;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .wish-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        /* Collage Section */
+        .collage-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .collage-item {
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            border: 10px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            transition: all 0.4s ease;
+            transform: rotate(-2deg);
+        }
+
+        .collage-item:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .collage-item:hover {
+            transform: rotate(0deg) scale(1.02);
+            z-index: 10;
+        }
+
+        .collage-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Floating Decorations */
+        .balloons {
+            position: fixed;
+            bottom: -100px;
+            font-size: 30px;
+            animation: float 10s infinite ease-in;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        footer {
+            margin: 50px 0;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="hero animate__animated animate__fadeInDown">
+            <img src="harsha_main.jpg" alt="Harsha" class="main-img">
+            <h1>Happy Birthday, Harshaaaa</h1>
+            <p class="wish-text">
+                "A truly amazing teacher is hard to find, difficult to part with, and impossible to forget. 
+                Wishing you a day filled with as much joy and inspiration as you bring to your students every day!"
+            </p>
+        </div>
+
+        <h2 style="color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">Special Moments</h2>
+        <div class="collage-container animate__animated animate__fadeInUp">
+            <div class="collage-item">
+                <img src="photo1.jpg" alt="Memories 1">
+            </div>
+            <div class="collage-item">
+                <img src="photo2.jpg" alt="Memories 2">
+            </div>
+        </div>
+
+        <footer>
+           Created this for the bestest Teacher i have seen, 
+          oonude happy Birthday
+        </footer>
+    </div>
+
+    <script>
+        function createBalloon() {
+            const icons = ['🎈', '✨', '🌸', '💖', '🎂'];
+            const balloon = document.createElement('div');
+            balloon.className = 'balloons';
+            balloon.innerText = icons[Math.floor(Math.random() * icons.length)];
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            document.body.appendChild(balloon);
+            
+            setTimeout(() => { balloon.remove(); }, 10000);
+        }
+        setInterval(createBalloon, 800);
+    </script>
+</body>
+</html>
